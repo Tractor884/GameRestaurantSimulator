@@ -21,11 +21,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - name: Install dependencies (root project)
+          node-version: "20"
+      - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Enable static export for Pages
-        run: sed -i '0,/images: {/s/images: {/output: "export",\n  images: {/' next.config.ts
+        run: node scripts/patch-next-config-for-pages.mjs
       - name: Build static export
         run: npx next build
       - name: Fix permissions for Pages
