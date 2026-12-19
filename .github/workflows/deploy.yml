@@ -17,9 +17,6 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: pages-build
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,12 +26,14 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Build static export
         run: npx next build
+      - name: Fix permissions for Pages
+        run: chmod -R o+rX out && touch out/.nojekyll
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: pages-build/out
+          path: out
 
   deploy:
     needs: build
